@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ceremonies by Bee — Wedding Officiant, Phoenix &amp; Gilbert AZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF6EC;
+    --ivory-deep:#F3EBD9;
+    --brown:#5C3E22;
+    --brown-deep:#3A2714;
+    --gold:#D4A24C;
+    --gold-soft:#E8C77E;
+    --ink:#2D2A26;
+    --terracotta:#C9633B;
+    --line: rgba(92,62,34,0.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Karla', sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    color:var(--brown-deep);
+    margin:0;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* Honeycomb texture backdrop */
+  .comb-bg{
+    position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  }
+  .comb-bg svg{position:absolute; opacity:0.06;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,246,236,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px; max-width:1080px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-size:22px; font-weight:600;
+    color:var(--brown-deep); letter-spacing:0.01em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .mark{
+    width:26px; height:26px; display:inline-block;
+  }
+  nav ul{list-style:none; display:flex; gap:32px; margin:0; padding:0;}
+  nav a{
+    text-decoration:none; font-size:14px; font-weight:500; color:var(--brown);
+    letter-spacing:0.02em; text-transform:uppercase;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  nav a:hover{border-color:var(--gold); color:var(--brown-deep);}
+  .nav-cta{
+    display:inline-block; background:var(--terracotta); color:#fff !important;
+    padding:10px 20px; border-radius:3px; font-size:13px !important;
+    text-transform:uppercase; letter-spacing:0.04em; font-weight:700 !important;
+  }
+  .nav-cta:hover{background:#B24F2C; border:none !important;}
+  .mobile-toggle{display:none;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:96px 28px 80px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    max-width:1080px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+    position:relative; z-index:2;
+  }
+  .eyebrow{
+    font-size:13px; text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--terracotta); font-weight:700; margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(38px, 5vw, 58px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--terracotta); font-weight:450;
+  }
+  .hero p.lede{
+    font-size:19px; color:var(--brown); max-width:46ch; margin-top:22px;
+    line-height:1.65;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--brown-deep); color:#fff; text-decoration:none;
+    padding:15px 28px; border-radius:3px; font-weight:700; font-size:14px;
+    text-transform:uppercase; letter-spacing:0.04em;
+    transition:transform .15s ease, background .2s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:var(--terracotta); transform:translateY(-1px);}
+  .btn-secondary{
+    background:transparent; color:var(--brown-deep); text-decoration:none;
+    padding:15px 22px; border-radius:3px; font-weight:700; font-size:14px;
+    text-transform:uppercase; letter-spacing:0.04em; border:1.5px solid var(--brown-deep);
+    display:inline-block; transition:all .2s ease;
+  }
+  .btn-secondary:hover{background:var(--brown-deep); color:#fff;}
+
+  .hero-visual{
+    position:relative; aspect-ratio:1/1.05;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hex-frame{
+    width:100%; height:100%; position:relative;
+  }
+
+  /* HONEYCOMB DIVIDER */
+  .comb-divider{
+    display:flex; justify-content:center; padding:36px 0; background:var(--ivory-deep);
+    border-bottom:1px solid var(--line); border-top:1px solid var(--line);
+  }
+  .comb-row{display:flex;}
+  .comb-row svg{margin:0 -1px;}
+
+  /* SECTION */
+  section{padding:90px 28px;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px); line-height:1.15;}
+  .section-head p{color:var(--brown); font-size:17px; margin-top:14px; max-width:56ch;}
+
+  /* STORY SECTION */
+  .story{background:var(--ivory);}
+  .story-grid{
+    display:grid; grid-template-columns: 0.85fr 1.15fr; gap:64px; align-items:start;
+  }
+  .story blockquote{
+    font-family:'Fraunces', serif; font-style:italic; font-size:24px;
+    color:var(--brown-deep); line-height:1.5; margin:0 0 24px; font-weight:450;
+    border-left:3px solid var(--gold); padding-left:24px;
+  }
+  .story p{color:var(--ink); font-size:16.5px; margin-bottom:16px;}
+  .story-badge{
+    background:var(--ivory-deep); border:1px solid var(--line); border-radius:6px;
+    padding:24px; margin-top:28px;
+  }
+  .story-badge h3{font-size:15px; text-transform:uppercase; letter-spacing:0.06em; color:var(--terracotta); margin-bottom:10px;}
+  .story-badge p{font-size:15px; margin:0;}
+
+  /* HONEYCOMB PACKAGES */
+  .packages{background:var(--ivory-deep); position:relative;}
+  .comb-cluster{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:0;
+    max-width:920px; margin:0 auto;
+  }
+  .hex-cell{
+    position:relative;
+    width:300px;
+    margin: -28px 6px;
+    clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+    background:var(--ivory);
+    border:1px solid var(--line);
+    padding:64px 34px;
+    text-align:center;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .hex-cell:nth-child(2){ margin-top: 44px; }
+  .hex-cell:hover{transform:translateY(-6px); background:#fff;}
+  .hex-cell .price{
+    font-family:'Fraunces', serif; font-size:34px; color:var(--terracotta); font-weight:600;
+    display:block; margin:6px 0 14px;
+  }
+  .hex-cell h3{font-size:19px; margin-bottom:4px;}
+  .hex-cell .tag{
+    font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); font-weight:700;
+  }
+  .hex-cell ul{
+    list-style:none; padding:0; margin:18px 0 0; text-align:left; font-size:14.5px; color:var(--brown);
+  }
+  .hex-cell li{padding:6px 0; border-top:1px solid var(--line);}
+  .hex-cell li:first-child{border-top:none;}
+  .packages-note{
+    text-align:center; max-width:560px; margin:56px auto 0; color:var(--brown); font-size:15px;
+  }
+
+  /* PROCESS */
+  .process{background:var(--ivory);}
+  .process-list{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:1px solid var(--line);
+  }
+  .process-item{
+    padding:32px 22px 32px 0; border-right:1px solid var(--line);
+  }
+  .process-item:last-child{border-right:none;}
+  .process-item .num{
+    font-family:'Fraunces', serif; font-size:15px; color:var(--gold); font-weight:600;
+    display:block; margin-bottom:14px; letter-spacing:0.04em;
+  }
+  .process-item h3{font-size:17px; margin-bottom:8px;}
+  .process-item p{font-size:14.5px; color:var(--brown); margin:0;}
+
+  /* FOOTER CTA */
+  .final-cta{
+    background:var(--brown-deep); color:var(--ivory); text-align:center;
+    padding:100px 28px;
+  }
+  .final-cta h2{color:var(--ivory); font-size:clamp(30px,4vw,44px); margin-bottom:18px;}
+  .final-cta p{color:var(--gold-soft); font-size:18px; max-width:52ch; margin:0 auto 36px;}
+
+  footer{
+    background:var(--brown-deep); color:var(--ivory); padding:32px 28px 40px;
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    font-size:13.5px; color:var(--gold-soft);
+  }
+  .footer-grid a{text-decoration:none; color:var(--gold-soft);}
+
+  @media (max-width: 860px){
+    nav ul{display:none;}
+    .hero-grid, .story-grid{grid-template-columns:1fr; gap:40px;}
+    .hero-visual{max-width:280px; margin:0 auto;}
+    .process-list{grid-template-columns:1fr 1fr;}
+    .process-item{border-right:none; border-bottom:1px solid var(--line); padding-bottom:26px; padding-top:26px;}
+    .hex-cell{width:88vw; clip-path:none; border-radius:14px; margin:10px 0 !important;}
+    .comb-cluster{flex-direction:column; align-items:center;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="20,3 34,11.5 34,28.5 20,37 6,28.5 6,11.5" fill="#D4A24C"/>
+        <polygon points="20,3 34,11.5 34,28.5 20,37 6,28.5 6,11.5" fill="none" stroke="#5C3E22" stroke-width="1.5"/>
+        <path d="M13 20 Q20 12 27 20 Q20 28 13 20 Z" fill="#3A2714"/>
+      </svg>
+      Ceremonies by Bee
+    </div>
+    <ul>
+      <li><a href="#story">About</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#process">How It Works</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Check Your Date</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="comb-bg">
+    <svg width="600" height="600" viewBox="0 0 600 600"><g stroke="#5C3E22" stroke-width="1.2" fill="none">
+      <polygon points="60,30 110,60 110,120 60,150 10,120 10,60"/>
+      <polygon points="160,30 210,60 210,120 160,150 110,120 110,60"/>
+      <polygon points="60,150 110,180 110,240 60,270 10,240 10,180"/>
+      <polygon points="160,150 210,180 210,240 160,270 110,240 110,180"/>
+      <polygon points="260,30 310,60 310,120 260,150 210,120 210,60"/>
+      <polygon points="260,150 310,180 310,240 260,270 210,240 210,180"/>
+    </g></svg>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Wedding Officiant · Phoenix &amp; the East Valley</span>
+      <h1>Your ceremony, <em>written the way you'd say it.</em></h1>
+      <p class="lede">No script off the shelf. I sit down with every couple, learn how you actually talk, and write a ceremony that sounds like you two — whether that's quiet and traditional or loud and a little ridiculous.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Check My Date</a>
+        <a href="#packages" class="btn-secondary">See Packages</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 300 320" width="100%" height="100%">
+        <polygon points="150,10 280,80 280,240 150,310 20,240 20,80" fill="#F3EBD9" stroke="#5C3E22" stroke-width="1.5"/>
+        <polygon points="150,50 240,100 240,220 150,270 60,220 60,100" fill="none" stroke="#D4A24C" stroke-width="1.5"/>
+        <text x="150" y="150" text-anchor="middle" font-family="Fraunces, serif" font-size="20" fill="#5C3E22" font-style="italic">two people,</text>
+        <text x="150" y="180" text-anchor="middle" font-family="Fraunces, serif" font-size="20" fill="#C9633B" font-style="italic">one honest room</text>
+        <path d="M100 210 Q150 195 200 210 Q150 225 100 210 Z" fill="#3A2714"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="comb-divider">
+  <div class="comb-row">
+    <svg width="52" height="46" viewBox="0 0 52 46"><polygon points="26,2 50,15 50,32 26,44 2,32 2,15" fill="none" stroke="#D4A24C" stroke-width="1.5"/></svg>
+    <svg width="52" height="46" viewBox="0 0 52 46"><polygon points="26,2 50,15 50,32 26,44 2,32 2,15" fill="#D4A24C" stroke="#D4A24C" stroke-width="1.5"/></svg>
+    <svg width="52" height="46" viewBox="0 0 52 46"><polygon points="26,2 50,15 50,32 26,44 2,32 2,15" fill="none" stroke="#D4A24C" stroke-width="1.5"/></svg>
+    <svg width="52" height="46" viewBox="0 0 52 46"><polygon points="26,2 50,15 50,32 26,44 2,32 2,15" fill="#3A2714" stroke="#3A2714" stroke-width="1.5"/></svg>
+    <svg width="52" height="46" viewBox="0 0 52 46"><polygon points="26,2 50,15 50,32 26,44 2,32 2,15" fill="none" stroke="#D4A24C" stroke-width="1.5"/></svg>
+    <svg width="52" height="46" viewBox="0 0 52 46"><polygon points="26,2 50,15 50,32 26,44 2,32 2,15" fill="#D4A24C" stroke="#D4A24C" stroke-width="1.5"/></svg>
+    <svg width="52" height="46" viewBox="0 0 52 46"><polygon points="26,2 50,15 50,32 26,44 2,32 2,15" fill="none" stroke="#D4A24C" stroke-width="1.5"/></svg>
+  </div>
+</div>
+
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div>
+      <span class="eyebrow">Why "Bee"</span>
+      <h2 style="font-size:32px; line-height:1.2;">Detail is the whole job.</h2>
+    </div>
+    <div>
+      <blockquote>"I've spent my career being the person who reads the fine print, catches the mistake before it matters, and makes sure the paperwork actually gets where it needs to go."</blockquote>
+      <p>Before I was ordained, I spent six years working the kind of jobs where a single wrong detail — a misfiled form, a missed deadline, a name spelled wrong — has real consequences for real people. That habit didn't turn off when I started officiating. It's why your ceremony script gets proofed twice, why I confirm your license paperwork before the rehearsal, and why I show up early, not on time.</p>
+      <div class="story-badge">
+        <h3>What that means for you</h3>
+        <p>A licensed, detail-obsessed officiant who treats your marriage license like the legal document it is — filed correctly, on time, no follow-up calls to the county clerk required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="wrap">
+    <div class="section-head" style="margin-left:auto; margin-right:auto; text-align:center;">
+      <span class="eyebrow" style="display:block; text-align:center;">Packages</span>
+      <h2>Three ways to start, one honest ceremony</h2>
+      <p style="margin-left:auto; margin-right:auto;">Every package includes a real conversation first — no couple gets a ceremony I haven't actually written for them.</p>
+    </div>
+
+    <div class="comb-cluster">
+      <div class="hex-cell">
+        <span class="tag">Simple</span>
+        <h3>The Essentials</h3>
+        <span class="price">$225</span>
+        <ul>
+          <li>30-min phone consult</li>
+          <li>Custom-written ceremony</li>
+          <li>Ceremony delivery, day-of</li>
+          <li>License filed within AZ deadline</li>
+        </ul>
+      </div>
+      <div class="hex-cell">
+        <span class="tag">Most booked</span>
+        <h3>The Full Story</h3>
+        <span class="price">$375</span>
+        <ul>
+          <li>In-person or video consult</li>
+          <li>Fully custom script &amp; vow help</li>
+          <li>Rehearsal attendance</li>
+          <li>Day-of ceremony + license filing</li>
+          <li>Unlimited script revisions</li>
+        </ul>
+      </div>
+      <div class="hex-cell">
+        <span class="tag">All-in</span>
+        <h3>The Whole Day</h3>
+        <span class="price">$525</span>
+        <ul>
+          <li>Everything in The Full Story</li>
+          <li>Day-of coordination point person</li>
+          <li>Backup ceremony copy for photographer</li>
+          <li>Anniversary card, one year later</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="packages-note">Eloping, multi-language, or need something totally custom? Tell me what you're picturing — pricing flexes for smaller and larger ceremonies alike.</p>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>From "hi" to "I do"</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-item">
+        <span class="num">01</span>
+        <h3>You reach out</h3>
+        <p>Tell me your date, venue, and vibe. I'll confirm availability within a day.</p>
+      </div>
+      <div class="process-item">
+        <span class="num">02</span>
+        <h3>We talk</h3>
+        <p>A real conversation about your story — how you met, inside jokes, what you want said out loud.</p>
+      </div>
+      <div class="process-item">
+        <span class="num">03</span>
+        <h3>I write it</h3>
+        <p>A draft ceremony built from that conversation, sent for your notes — revise until it's exactly right.</p>
+      </div>
+      <div class="process-item">
+        <span class="num">04</span>
+        <h3>I show up</h3>
+        <p>Early, prepared, and holding the paperwork — so all you have to do is show up too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="contact">
+  <div class="wrap">
+    <h2>Let's see if your date's open.</h2>
+    <p>Serving Gilbert, Chandler, Mesa, Phoenix, and the greater East Valley — Arizona-licensed and ready to file your paperwork correctly the first time.</p>
+    <a href="mailto:hello@ceremoniesbybee.com" class="btn-primary" style="background:var(--terracotta);">Email Bee →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <span>© 2026 Ceremonies by Bee · Gilbert, AZ</span>
+    <a href="mailto:hello@ceremoniesbybee.com">hello@ceremoniesbybee.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
